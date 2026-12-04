@@ -2,14 +2,17 @@
 -- Name: Taylor McDonald
 
 -- 1.1 Signups per month in 2025 / 2025년 월별 가입자 수
-
-with hold as (SELECT strftime('%m', signup_date) as month
+-- Insight: Signups grew steadily through 2025, from 578 in January to 1,494
+-- in December (about 2.6x), with the biggest jump in November and December.
+-- With only one year of data, we can't yet tell if the holiday spike repeats yearly.
+SELECT strftime('%m', signup_date) as month, count(*) as Signups_per_month
 FROM users
-WHERE strftime('%Y',signup_date) = '2025')
-select month, count(*) as Signups_per_month
-from hold
+Where strftime('%Y',signup_date) = '2025' and is_test_account=0
 group by month
 ORDER BY month
+
+
+
 
 -- 1.2 Total 2025 revenue / 2025년 총 매출
 
