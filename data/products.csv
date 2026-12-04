@@ -1,0 +1,51 @@
+product_id,product_name,category,price,cost
+1001,Hydrating Serum,Skincare,55.99,24.17
+1002,Gentle Cleanser,Skincare,59.99,30.55
+1003,Daily Moisturizer,Skincare,18.99,11.26
+1004,SPF 50 Sunscreen,Skincare,54.99,29.46
+1005,Exfoliating Toner,Skincare,20.99,9.13
+1006,Sheet Mask 10-Pack,Skincare,33.99,19.65
+1007,Eye Cream,Skincare,48.99,26.79
+1008,Night Repair Cream,Skincare,37.99,13.99
+1009,Vitamin C Serum,Skincare,43.99,14.04
+1010,Clay Mask,Skincare,58.99,28.88
+1011,Snail Mucin Essence,Skincare,54.99,22.35
+1012,Lip Sleeping Mask,Skincare,65.99,37.48
+1013,Cushion Foundation,Makeup,38.99,13.97
+1014,Velvet Lip Tint,Makeup,26.99,8.45
+1015,Brow Pencil,Makeup,14.99,7.57
+1016,Volumizing Mascara,Makeup,37.99,22.42
+1017,Setting Powder,Makeup,21.99,9.04
+1018,Eyeshadow Palette,Makeup,26.99,9.63
+1019,Concealer Stick,Makeup,13.99,6.19
+1020,Blush Duo,Makeup,17.99,9.01
+1021,Glass Lip Gloss,Makeup,25.99,14.29
+1022,Liquid Eyeliner,Makeup,35.99,14.17
+1023,Repair Shampoo,Haircare,32.99,17.86
+1024,Silk Conditioner,Haircare,20.99,8.11
+1025,Scalp Scrub,Haircare,28.99,9.91
+1026,Hair Oil,Haircare,15.99,4.83
+1027,Leave-In Mist,Haircare,31.99,15.98
+1028,Curl Cream,Haircare,29.99,16.02
+1029,Dry Shampoo,Haircare,22.99,10.82
+1030,Hair Mask,Haircare,14.99,5.01
+1031,Fig Eau de Parfum,Fragrance,87.99,38.83
+1032,Citrus Body Mist,Fragrance,76.99,40.77
+1033,Rose Solid Perfume,Fragrance,83.99,39.15
+1034,Amber Rollerball,Fragrance,76.99,30.12
+1035,Linen Room Spray,Fragrance,24.99,10.77
+1036,White Tea Eau de Toilette,Fragrance,42.99,18.17
+1037,Shea Body Butter,Body,29.99,11.1
+1038,Sugar Body Scrub,Body,9.99,3.84
+1039,Hand Cream Trio,Body,15.99,7.97
+1040,Foaming Body Wash,Body,21.99,11.77
+1041,Firming Body Lotion,Body,24.99,10.54
+1042,Foot Peel Mask,Body,28.99,10.15
+1043,Bath Salts,Body,8.99,2.94
+1044,Jade Roller,Tools,139.99,61.39
+1045,Gua Sha Stone,Tools,40.99,18.46
+1046,Makeup Sponge Set,Tools,38.99,19.84
+1047,Brush Set 12pc,Tools,90.99,37.7
+1048,LED Face Mask,Tools,64.99,31.79
+1049,Facial Steamer,Tools,75.99,24.8
+1050,Heatless Curl Kit,Tools,32.99,19.42
