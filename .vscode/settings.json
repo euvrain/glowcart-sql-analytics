@@ -1,0 +1,11 @@
+{
+    "sqltools.connections": [
+        {
+            "previewLimit": 50,
+            "driver": "SQLite",
+            "name": "glowcart",
+            "database": "${workspaceFolder:shop-analytics}/glowcart.db"
+        }
+    ],
+    "sqltools.useNodeRuntime": true
+}

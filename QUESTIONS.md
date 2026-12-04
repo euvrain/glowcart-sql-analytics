@@ -12,6 +12,7 @@
 **1.1** How many users signed up in each month of 2025?
 2025년 각 월별 가입자 수는?
 
+
 **1.2** What was Glowcart's total revenue in 2025?
 2025년 글로우카트의 총 매출은?
 

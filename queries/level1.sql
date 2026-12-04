@@ -3,6 +3,13 @@
 
 -- 1.1 Signups per month in 2025 / 2025년 월별 가입자 수
 
+with hold as (SELECT strftime('%m', signup_date) as month
+FROM users
+WHERE strftime('%Y',signup_date) = '2025')
+select month, count(*) as Signups_per_month
+from hold
+group by month
+ORDER BY month
 
 -- 1.2 Total 2025 revenue / 2025년 총 매출
 
