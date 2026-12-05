@@ -20,6 +20,17 @@ where strftime('%Y',o.order_date) = '2025' and o.status='completed' and u.is_tes
 
 -- 1.3 Top 5 products by revenue / 매출 상위 5개 제품
 
+with hold as (select p.category, p.product_name,round(sum(oi.unit_price*oi.quantity),2) as revenue
+from products p
+join order_items oi on oi.product_id=p.product_id
+join orders o on oi.order_id=o.order_id
+join users u on u.user_id=o.user_id
+where o.status = 'completed' and u.is_test_account=0
+group by p.product_id,p.category)
+select category,product_name,revenue, rank() over (order by revenue desc) as rnk
+from hold
+order by rnk
+limit 5;
 
 -- 1.4 AOV by acquisition channel / 유입 경로별 AOV
 
