@@ -33,6 +33,17 @@ order by rnk
 limit 5;
 
 -- 1.4 AOV by acquisition channel / 유입 경로별 AOV
+--aov: from users, per acqusition_channel, find the avg amount ppl spend per order.
+--for each order id, combine total spent using sum(unnit_price*quanity), and have that sum count for one order
+--combine the sum of all orders and divide by completed orders
+--first in order_items get the revnue, then join products on product id then join orders on order id(status)
+with hold as(select order_id,sum(unit_price*quantity) as revenue from order_items group by order_id)
+select u.acquisition_channel, round(avg(h.revenue),2) as avg_value from hold h
+join orders o on o.order_id=h.order_id
+join users u on o.user_id=u.user_id
+where o.status='completed' and u.is_test_account=0
+group by u.acquisition_channel order by avg_value desc;
+
 
 
 -- 1.5 % returned and % cancelled / 반품 비율과 취소 비율
