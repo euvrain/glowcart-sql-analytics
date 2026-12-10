@@ -5,11 +5,14 @@
 -- Insight: Signups grew steadily through 2025, from 578 in January to 1,494
 -- in December (about 2.6x), with the biggest jump in November and December.
 -- With only one year of data, we can't yet tell if the holiday spike repeats yearly.
-SELECT strftime('%m', signup_date) as month, count(*) as Signups_per_month
-FROM users
-Where strftime('%Y',signup_date) = '2025' and is_test_account=0
-group by month
-ORDER BY month
+SELECT
+    strftime('%Y-%m', u.signup_date) AS signup_month,
+    COUNT(*)                         AS signups
+FROM users u
+WHERE strftime('%Y', u.signup_date) = '2025'
+  AND u.is_test_account = 0
+GROUP BY signup_month
+ORDER BY signup_month;
 
 -- 1.2 Total 2025 revenue / 2025년 총 매출
 select round(sum(unit_price*quantity),2) as total_2025_revenue
