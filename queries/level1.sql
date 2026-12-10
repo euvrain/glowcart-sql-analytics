@@ -57,18 +57,30 @@ ORDER BY revenue_rank
 LIMIT 5;
 
 -- 1.4 AOV by acquisition channel / 유입 경로별 AOV
---aov: from users, per acqusition_channel, find the avg amount ppl spend per order.
---for each order id, combine total spent using sum(unnit_price*quanity), and have that sum count for one order
---combine the sum of all orders and divide by completed orders
---first in order_items get the revnue, then join products on product id then join orders on order id(status)
-with hold as(select order_id,sum(unit_price*quantity) as revenue from order_items group by order_id)
-select u.acquisition_channel, round(avg(h.revenue),2) as avg_value from hold h
-join orders o on o.order_id=h.order_id
-join users u on o.user_id=u.user_id
-where o.status='completed' and u.is_test_account=0
-group by u.acquisition_channel order by avg_value desc;
+-- Plan: for each order, sum quantity * unit_price so each order counts once,
+-- then average those order totals per acquisition channel (completed orders only).
+-- Insight: AOV is similar across channels, from $50.54 (organic) to $54.38 (email),
+-- a gap of only about $4. Channels differ little in how much people spend per order.
 
+WITH order_totals AS (
+    -- One row per order: the total value of that order
+    SELECT
+        oi.order_id,
+        SUM(oi.quantity * oi.unit_price) AS order_value
+    FROM order_items oi
+    GROUP BY oi.order_id
+)
 
+SELECT
+    u.acquisition_channel,
+    ROUND(AVG(ot.order_value), 2) AS aov
+FROM order_totals ot
+JOIN orders o ON o.order_id = ot.order_id
+JOIN users  u ON u.user_id  = o.user_id
+WHERE o.status = 'completed'
+  AND u.is_test_account = 0
+GROUP BY u.acquisition_channel
+ORDER BY aov DESC;
 
 -- 1.5 % returned and % cancelled / 반품 비율과 취소 비율
 -- % returned: the amoutn of orders returns out of all orders
