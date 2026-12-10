@@ -47,4 +47,10 @@ group by u.acquisition_channel order by avg_value desc;
 
 
 -- 1.5 % returned and % cancelled / 반품 비율과 취소 비율
+-- % returned: the amoutn of orders returns out of all orders
+-- % cancelled: the amoutn of orders cancelled out of all orders
 
+select round(100.00*sum(case when o.status='returned' then 1 else 0 end)/count(*),2) as returned_percent, round(100.00*sum(case when o.status='cancelled' then 1 else 0 end)/count(*),2) as cencelled_percent
+from orders o
+join users u on u.user_id=o.user_id
+where u.is_test_account=0
