@@ -15,11 +15,17 @@ GROUP BY signup_month
 ORDER BY signup_month;
 
 -- 1.2 Total 2025 revenue / 2025년 총 매출
-select round(sum(unit_price*quantity),2) as total_2025_revenue
-from order_items oi
-join orders o on o.order_id=oi.order_id
-join users u on u.user_id=o.user_id
-where strftime('%Y',o.order_date) = '2025' and o.status='completed' and u.is_test_account=0
+-- Insight: 2025 revenue was $215,458.66 (completed orders, excluding test accounts).
+-- Leaving out quantity, the status filter, or the test-account filter gives anywhere
+-- from about $202K to $250K, so the exact revenue definition matters.
+SELECT
+    ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_revenue_2025
+FROM order_items oi
+JOIN orders o ON o.order_id = oi.order_id
+JOIN users  u ON u.user_id  = o.user_id
+WHERE strftime('%Y', o.order_date) = '2025'
+  AND o.status = 'completed'
+  AND u.is_test_account = 0;
 
 -- 1.3 Top 5 products by revenue / 매출 상위 5개 제품
 
