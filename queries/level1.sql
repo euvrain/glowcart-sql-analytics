@@ -83,10 +83,13 @@ GROUP BY u.acquisition_channel
 ORDER BY aov DESC;
 
 -- 1.5 % returned and % cancelled / 반품 비율과 취소 비율
--- % returned: the amoutn of orders returns out of all orders
--- % cancelled: the amoutn of orders cancelled out of all orders
-
-select round(100.00*sum(case when o.status='returned' then 1 else 0 end)/count(*),2) as returned_percent, round(100.00*sum(case when o.status='cancelled' then 1 else 0 end)/count(*),2) as cencelled_percent
-from orders o
-join users u on u.user_id=o.user_id
-where u.is_test_account=0
+-- Plan: keep all orders, count returned and cancelled ones with SUM(CASE WHEN ...),
+-- and divide each by the total number of orders.
+-- Insight: 6.79% of orders were returned and 4.73% were cancelled, so about 11.5%
+-- of orders (roughly 1 in 9) never become kept revenue.
+SELECT
+    ROUND(100.0 * SUM(CASE WHEN o.status = 'returned'  THEN 1 ELSE 0 END) / COUNT(*), 2) AS pct_returned,
+    ROUND(100.0 * SUM(CASE WHEN o.status = 'cancelled' THEN 1 ELSE 0 END) / COUNT(*), 2) AS pct_cancelled
+FROM orders o
+JOIN users u ON u.user_id = o.user_id
+WHERE u.is_test_account = 0;
