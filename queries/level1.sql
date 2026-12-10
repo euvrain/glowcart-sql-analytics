@@ -28,18 +28,33 @@ WHERE strftime('%Y', o.order_date) = '2025'
   AND u.is_test_account = 0;
 
 -- 1.3 Top 5 products by revenue / 매출 상위 5개 제품
+-- Insight: Shea Body Butter ($53,754.70) earns more than double the #2 product,
+-- Gentle Cleanser ($25,258.59), so revenue depends heavily on one product.
 
-with hold as (select p.category, p.product_name,round(sum(oi.unit_price*oi.quantity),2) as revenue
-from products p
-join order_items oi on oi.product_id=p.product_id
-join orders o on oi.order_id=o.order_id
-join users u on u.user_id=o.user_id
-where o.status = 'completed' and u.is_test_account=0
-group by p.product_id,p.category)
-select category,product_name,revenue, rank() over (order by revenue desc) as rnk
-from hold
-order by rnk
-limit 5;
+WITH product_revenue AS (
+    -- One row per product: its total revenue from completed orders
+    SELECT
+        p.product_id,
+        p.category,
+        p.product_name,
+        ROUND(SUM(oi.quantity * oi.unit_price), 2) AS revenue
+    FROM order_items oi
+    JOIN orders   o ON o.order_id   = oi.order_id
+    JOIN users    u ON u.user_id    = o.user_id
+    JOIN products p ON p.product_id = oi.product_id
+    WHERE o.status = 'completed'
+      AND u.is_test_account = 0
+    GROUP BY p.product_id, p.category, p.product_name
+)
+
+SELECT
+    category,
+    product_name,
+    revenue,
+    RANK() OVER (ORDER BY revenue DESC) AS revenue_rank
+FROM product_revenue
+ORDER BY revenue_rank
+LIMIT 5;
 
 -- 1.4 AOV by acquisition channel / 유입 경로별 AOV
 --aov: from users, per acqusition_channel, find the avg amount ppl spend per order.
